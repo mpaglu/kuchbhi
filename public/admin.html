@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kuch Bhi bookings</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#160b12);--ink:light-dark(#1d0f17,#fbefe9);--soft:light-dark(#5c4652,#cdb6c0);--card:light-dark(#fff,#241520);--line:light-dark(#efdccf,#3a2431);--pink:#d81b60;--gold:#ffb627}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+td:first-child,td:nth-child(6),td:nth-child(7){white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--pink);color:#fff;padding:14px max(4vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font:800 24px "Baloo 2",sans-serif;margin-right:auto}
+main{padding:20px max(4vw,16px);max-width:1300px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;min-height:40px;border-radius:10px}
+button{border:0;padding:8px 16px;background:var(--gold);color:#1d0f17;font-weight:600;cursor:pointer}
+input,select{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+#login{max-width:420px;margin:60px auto;display:grid;gap:12px;background:var(--card);padding:24px;border-radius:18px}
+.err{color:#d81b60;font-weight:600}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.counts{display:flex;gap:10px;flex-wrap:wrap}
+.counts span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.scroll{overflow-x:auto;background:var(--card);border-radius:14px;border:2px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.msg{max-width:280px;white-space:pre-wrap}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><b>Kuch Bhi · Bookings</b><a href="/" style="color:#fff">View site</a><button id="out" hidden>Sign out</button></header>
+<main>
+  <form id="login">
+    <h2 style="margin:0">Admin sign-in</h2>
+    <label for="tok">Admin token</label>
+    <input id="tok" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <div class="err" id="lerr"></div>
+  </form>
+  <section id="app" hidden>
+    <div class="top">
+      <select id="filter" aria-label="Filter by status"><option value="">All bookings</option><option>new</option><option>confirmed</option><option>completed</option><option>cancelled</option></select>
+      <input id="search" type="search" placeholder="Search name, provider, reference" aria-label="Search">
+      <button id="reload" type="button">Refresh</button>
+      <div class="counts" id="counts"></div>
+    </div>
+    <div class="err" id="aerr"></div>
+    <div class="scroll"><table><thead><tr><th>Ref</th><th>Received</th><th>Provider</th><th>Client</th><th>Contact</th><th>Date</th><th>Budget</th><th>Message</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=['new','confirmed','completed','cancelled'];
+let token='',all=[];
+try{token=sessionStorage.getItem('kbToken')||''}catch{}
+
+async function api(path,opts={}){
+  const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token}});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){signOut();throw new Error('Wrong or missing token.')}
+  if(!r.ok)throw new Error(j.error||'Request failed');
+  return j;
+}
+function signOut(){token='';try{sessionStorage.removeItem('kbToken')}catch{};$('#app').hidden=true;$('#out').hidden=true;$('#login').hidden=false}
+
+function render(){
+  const f=$('#filter').value,q=$('#search').value.toLowerCase().trim();
+  const list=all.filter(b=>(!f||b.status===f)&&(!q||[b.ref,b.name,b.provider,b.contact,b.service].join(' ').toLowerCase().includes(q)));
+  $('#counts').innerHTML=ST.map(s=>`<span>${s}: <b>${all.filter(b=>b.status===s).length}</b></span>`).join('');
+  $('#rows').innerHTML=list.length?list.map(b=>`<tr>
+    <td><b>${esc(b.ref)}</b></td>
+    <td>${esc(new Date(b.created_at.replace(' ','T')+'Z').toLocaleString())}</td>
+    <td>${esc(b.provider)}<br><small>${esc(b.service)}</small></td>
+    <td>${esc(b.name)}</td><td>${esc(b.contact)}</td><td>${esc(b.date)}</td>
+    <td>${b.budget==null?'—':'Rs '+Number(b.budget).toLocaleString('en-PK')}</td>
+    <td class="msg">${esc(b.message)}</td>
+    <td><select data-id="${Number(b.id)}" aria-label="Status for ${esc(b.ref)}">${ST.map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></td>
+  </tr>`).join(''):`<tr><td colspan="9" class="empty">${all.length?'No bookings match.':'No bookings yet. They will appear here as soon as someone books.'}</td></tr>`;
+}
+
+async function load(){
+  $('#aerr').textContent='';
+  try{all=(await api('/api/bookings')).bookings;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render()}
+  catch(e){($('#app').hidden?$('#lerr'):$('#aerr')).textContent=e.message}
+}
+
+$('#login').addEventListener('submit',e=>{e.preventDefault();token=$('#tok').value.trim();try{sessionStorage.setItem('kbToken',token)}catch{};$('#lerr').textContent='';load()});
+$('#out').addEventListener('click',signOut);
+$('#reload').addEventListener('click',load);
+$('#filter').addEventListener('change',render);
+$('#search').addEventListener('input',render);
+$('#rows').addEventListener('change',async e=>{
+  const s=e.target.closest('select[data-id]');if(!s)return;
+  const b=all.find(x=>x.id===Number(s.dataset.id)),old=b.status;
+  try{await api('/api/bookings/'+b.id,{method:'PATCH',body:JSON.stringify({status:s.value})});b.status=s.value;render()}
+  catch(err){s.value=old;$('#aerr').textContent=err.message}
+});
+if(token)load();
+}
+</script>
+</body>
+</html>

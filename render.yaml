@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: kuch-bhi
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/kuchbhi.db
+    disk:
+      name: kuch-bhi-data
+      mountPath: /var/data
+      sizeGB: 1

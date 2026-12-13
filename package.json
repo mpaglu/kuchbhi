@@ -1,0 +1,13 @@
+{
+  "name": "kuch-bhi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kuch Bhi services marketplace website with a bookings backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
