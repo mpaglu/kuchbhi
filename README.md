@@ -36,6 +36,16 @@ $env:ADMIN_TOKEN="choose-a-long-secret-here"; npm start
 | `PORT` | `3000` | Port to listen on. Most hosts set this for you. |
 | `DB_PATH` | `data/kuchbhi.db` | Where the database file lives. |
 
+## Put it online with GitHub Pages (free, bookings not saved)
+
+GitHub Pages hosts the website for free at `https://mpaglu.github.io/kuchbhi/`, but it cannot run
+`server.js`, so the **Book** form cannot save bookings there. Use Render (below) when you need bookings.
+
+1. On GitHub open the repository's **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open the **Actions** tab and re-run **Publish to GitHub Pages** (or push any change).
+   After a minute or two the site is live.
+
 ## Put it online (Render, one click)
 
 This folder includes `render.yaml`, which sets everything up on Render: the server, a random `ADMIN_TOKEN`
