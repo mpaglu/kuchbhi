@@ -6,6 +6,8 @@ Kuch Bhi ("anything" in Urdu): customers request content writing, video editing,
 
 | File | What it does |
 | --- | --- |
+| `content-writing.html` … `car-service.html` | One page per service, for Google searches. Made from the home page's styles; to change them, edit and re-run the generator or edit the page directly. |
+| `terms.html` | Cancellations, refunds and privacy. |
 | `media/` | The explainer reels (English and Urdu) and their covers. |
 | `apps-script/` | Optional script that copies website requests into the Google Sheet. |
 | `index.html` | The website. Services are listed in the `svcs` array in its script. Without the server (GitHub Pages) the request form opens WhatsApp; with it, requests are saved. |

@@ -98,6 +98,8 @@ nav .iglink:hover{background:rgba(255,255,255,.18)}
 .svc p{color:var(--soft);margin:0}
 .svc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .svc li{font-size:13px;background:var(--tag);padding:2px 10px;border-radius:var(--pill)}
+.svc .more-link{font-size:14px;font-weight:600;color:var(--ink)}
+.svc.other .more-link{color:var(--night)}
 .svc .price{font-weight:600;color:var(--ink)}
 .svc button{margin-top:auto;align-self:flex-start;background:var(--pinkd);color:#fff}
 .svc.other{background:var(--gold);border-color:var(--gold);color:var(--night)}
@@ -410,7 +412,7 @@ html[lang=ur] .logo b{font-family:var(--f-head)}
   <div class="wrap">
     <div><a class="logo" href="#top" style="padding:0"><b style="color:#fff">Kuch Bhi</b></a><p style="margin-top:8px;opacity:.8" data-t="fTag">Anything you need — just ask. Islamabad and Rawalpindi.</p></div>
     <div><h2 data-t="fSvcs">Services</h2><div id="fsvcs"></div></div>
-    <div><h2 data-t="fCont">Contact</h2><a href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a><a href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener">Instagram @kuchbhihelp</a><a href="https://wa.me/923040587278" target="_blank" rel="noopener" class="ltr">WhatsApp +92 304 0587278</a><a href="#join" data-t="nJoin">Join us</a></div>
+    <div><h2 data-t="fCont">Contact</h2><a href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a><a href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener">Instagram @kuchbhihelp</a><a href="https://wa.me/923040587278" target="_blank" rel="noopener" class="ltr">WhatsApp +92 304 0587278</a><a href="#join" data-t="nJoin">Join us</a><a href="terms.html" data-t="terms">Cancellations and privacy</a></div>
     <div class="copy" data-t="copy">© 2026 Kuch Bhi. All rights reserved.</div>
   </div>
 </footer>
@@ -441,14 +443,14 @@ nib:'<path d="M12 3l6 7-6 11-6-11z"/><circle cx="12" cy="11" r="1.6"/><path d="M
 car:'<path d="M3 16v-3l2.2-5A2 2 0 017 7h10a2 2 0 011.8 1l2.2 5v3z"/><path d="M3 13h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-// [English name, icon, {en:[desc, tags], ur:[name, desc, tags]}]
+// [English name, icon, page, {en:[desc, tags], ur:[name, desc, tags]}]
 const svcs=[
-['Content writing','pen',{en:['Words that get read — written for your audience and your goal.',['Articles and blogs','Website copy','CVs and cover letters','Social media captions','Scripts']],ur:['کانٹینٹ رائٹنگ','ایسی تحریر جو پڑھی جائے — آپ کے قارئین اور مقصد کے مطابق۔',['مضامین اور بلاگ','ویب سائٹ کی تحریر','سی وی اور کور لیٹر','سوشل میڈیا کیپشن','اسکرپٹ']]}],
-['Video editing','film',{en:['Raw footage turned into something people watch to the end.',['Reels and shorts','YouTube videos','Event highlights','Ads']],ur:['ویڈیو ایڈیٹنگ','کچی فوٹیج سے ایسی ویڈیو جو لوگ آخر تک دیکھیں۔',['ریلز اور شارٹس','یوٹیوب ویڈیوز','تقریبات کی جھلکیاں','اشتہارات']]}],
-['Photography','cam',{en:['Photos for the moments and things that matter to you.',['Events and weddings','Portraits','Products','Food']],ur:['فوٹوگرافی','آپ کے اہم لمحات اور چیزوں کی تصاویر۔',['تقریبات اور شادیاں','پورٹریٹ','پروڈکٹس','کھانا']]}],
-['Calligraphy','nib',{en:['Beautiful handwritten lettering for gifts, homes and occasions.',['Names','Wall art','Invitation cards','Gifts']],ur:['خطاطی','تحفوں، گھروں اور تقریبات کے لیے خوبصورت ہاتھ کی لکھائی۔',['نام','دیوار کے فن پارے','دعوتی کارڈ','تحائف']]}],
-['Car service','car',{en:['Help with looking after your car.',['Maintenance','Oil change','Washing','Repairs']],ur:['کار سروس','آپ کی گاڑی کی دیکھ بھال میں مدد۔',['مینٹیننس','آئل چینج','دھلائی','مرمت']]}],
-['Something else','plus',{en:['Kuch bhi — anything. Tell us what you need and we’ll tell you how we can help.',[]],ur:['کچھ اور','کچھ بھی — جو چاہیے بتائیں، ہم بتائیں گے کہ کیسے مدد کر سکتے ہیں۔',[]]}]];
+['Content writing','pen','content-writing',{en:['Words that get read — written for your audience and your goal.',['Articles and blogs','Website copy','CVs and cover letters','Social media captions','Scripts']],ur:['کانٹینٹ رائٹنگ','ایسی تحریر جو پڑھی جائے — آپ کے قارئین اور مقصد کے مطابق۔',['مضامین اور بلاگ','ویب سائٹ کی تحریر','سی وی اور کور لیٹر','سوشل میڈیا کیپشن','اسکرپٹ']]}],
+['Video editing','film','video-editing',{en:['Raw footage turned into something people watch to the end.',['Reels and shorts','YouTube videos','Event highlights','Ads']],ur:['ویڈیو ایڈیٹنگ','کچی فوٹیج سے ایسی ویڈیو جو لوگ آخر تک دیکھیں۔',['ریلز اور شارٹس','یوٹیوب ویڈیوز','تقریبات کی جھلکیاں','اشتہارات']]}],
+['Photography','cam','photography',{en:['Photos for the moments and things that matter to you.',['Events and weddings','Portraits','Products','Food']],ur:['فوٹوگرافی','آپ کے اہم لمحات اور چیزوں کی تصاویر۔',['تقریبات اور شادیاں','پورٹریٹ','پروڈکٹس','کھانا']]}],
+['Calligraphy','nib','calligraphy',{en:['Beautiful handwritten lettering for gifts, homes and occasions.',['Names','Wall art','Invitation cards','Gifts']],ur:['خطاطی','تحفوں، گھروں اور تقریبات کے لیے خوبصورت ہاتھ کی لکھائی۔',['نام','دیوار کے فن پارے','دعوتی کارڈ','تحائف']]}],
+['Car service','car','car-service',{en:['Help with looking after your car.',['Maintenance','Oil change','Washing','Repairs']],ur:['کار سروس','آپ کی گاڑی کی دیکھ بھال میں مدد۔',['مینٹیننس','آئل چینج','دھلائی','مرمت']]}],
+['Something else','plus','',{en:['Kuch bhi — anything. Tell us what you need and we’ll tell you how we can help.',[]],ur:['کچھ اور','کچھ بھی — جو چاہیے بتائیں، ہم بتائیں گے کہ کیسے مدد کر سکتے ہیں۔',[]]}]];
 
 const UR={
 skip:'درخواست فارم پر جائیں',nServices:'سروسز',nHow:'طریقہ',nWork:'ہمارے بارے میں',nJoin:'ہمارے ساتھ کام کریں',nFaq:'سوالات',cta:'سروس کی درخواست',
@@ -472,7 +474,7 @@ q4:'آپ کن علاقوں میں کام کرتے ہیں؟',a4:'فوٹوگراف
 q5:'آپ کتنی جلدی جواب دیتے ہیں؟',a5:'ہم عموماً اسی دن واٹس ایپ پر جواب دیتے ہیں۔ جلدی ہو تو میسج میں لکھ دیں۔',
 q6:'کیا میں کچھ بھی کے ساتھ کام کر سکتا ہوں؟',a6:'جی ہاں — <a href="#join">شمولیت کا فارم</a> بھریں، یا واٹس ایپ پر <span class="ltr">+92 304 0587278</span> کو "JOIN" لکھ کر بھیجیں۔',
 q7:'آپ سے رابطہ کیسے کریں؟',a7:'فارم استعمال کریں، واٹس ایپ پر <span class="ltr">+92 304 0587278</span> پر میسج یا کال کریں، <span class="ltr">kuchbhihelp@gmail.com</span> پر ای میل کریں، یا انسٹاگرام پر <a href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener" class="ltr">@kuchbhihelp</a> کو میسج کریں۔',
-fTag:'جو بھی چاہیے — بس پوچھیں۔ اسلام آباد اور راولپنڈی۔',fSvcs:'سروسز',fCont:'رابطہ',copy:'© 2026 کچھ بھی۔ جملہ حقوق محفوظ ہیں۔'};
+fTag:'جو بھی چاہیے — بس پوچھیں۔ اسلام آباد اور راولپنڈی۔',fSvcs:'سروسز',fCont:'رابطہ',terms:'منسوخی اور رازداری',copy:'© 2026 کچھ بھی۔ جملہ حقوق محفوظ ہیں۔'};
 const MSG={
 en:{choose:'Choose a service',chooseSkill:'Choose your skill',other:'Other',from:'From Rs ',req:n=>'Request '+n.toLowerCase(),ask:'Ask for anything',
  ph:'A few lines about the job — what, where, and anything we should know',phAbout:'Your experience, what you like doing, when you are free',phCity:'e.g. G-11, Islamabad',
@@ -480,14 +482,14 @@ en:{choose:'Choose a service',chooseSkill:'Choose your skill',other:'Other',from
  sent:`Almost done — your request is ready in WhatsApp. Press Send there to reach us. WhatsApp didn't open? Message +92 304 0587278 or email ${MAIL}.`,
  jsent:"Almost done — your message is ready in WhatsApp. Press Send there and we'll get back to you.",
  sending:'Sending…',sendReq:'Send request',okRef:r=>`Request sent — thank you! Your reference is ${r}. We'll contact you on the phone or email you gave.`,
- noServer:`Could not reach the server. Please WhatsApp +92 304 0587278 or email ${MAIL}.`,lang:'اردو میں دیکھیں — View in Urdu',reel:'Kuch Bhi explainer video'},
+ noServer:`Could not reach the server. Please WhatsApp +92 304 0587278 or email ${MAIL}.`,more:'More about this service →',lang:'اردو میں دیکھیں — View in Urdu',reel:'Kuch Bhi explainer video'},
 ur:{choose:'سروس چنیں',chooseSkill:'اپنا ہنر چنیں',other:'کچھ اور',from:'شروع: ',req:n=>n+' کی درخواست',ask:'کچھ بھی پوچھیں',
  ph:'کام کے بارے میں چند الفاظ — کیا، کہاں، اور کوئی اور ضروری بات',phAbout:'آپ کا تجربہ، کیا کرنا پسند ہے، کب فارغ ہوتے ہیں',phCity:'مثلاً جی-11، اسلام آباد',
  almost:'بس تھوڑا سا باقی — براہِ کرم ',and:' اور ',miss:{svc:'سروس چنیں',msg:'لکھیں کیا چاہیے',name:'اپنا نام لکھیں',contact:'فون نمبر یا ای میل لکھیں',skill:'اپنا ہنر چنیں',phone:'واٹس ایپ نمبر لکھیں'},
  sent:`تقریباً ہو گیا — آپ کی درخواست واٹس ایپ میں تیار ہے۔ ہم تک پہنچانے کے لیے وہاں Send دبائیں۔ واٹس ایپ نہیں کھلا؟ +92 304 0587278 پر میسج کریں یا ${MAIL} پر ای میل کریں۔`,
  jsent:'تقریباً ہو گیا — آپ کا میسج واٹس ایپ میں تیار ہے۔ وہاں Send دبائیں، ہم آپ سے رابطہ کریں گے۔',
  sending:'بھیجا جا رہا ہے…',sendReq:'درخواست بھیجیں',okRef:r=>`درخواست بھیج دی گئی — شکریہ! آپ کا حوالہ نمبر ${r} ہے۔ ہم آپ کے دیے گئے فون یا ای میل پر رابطہ کریں گے۔`,
- noServer:`سرور تک رسائی نہیں ہو سکی۔ براہِ کرم +92 304 0587278 پر واٹس ایپ کریں یا ${MAIL} پر ای میل کریں۔`,lang:'View in English — انگریزی میں دیکھیں',reel:'کچھ بھی کی تعارفی ویڈیو'}};
+ noServer:`سرور تک رسائی نہیں ہو سکی۔ براہِ کرم +92 304 0587278 پر واٹس ایپ کریں یا ${MAIL} پر ای میل کریں۔`,more:'اس سروس کی مزید تفصیل ←',lang:'View in English — انگریزی میں دیکھیں',reel:'کچھ بھی کی تعارفی ویڈیو'}};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const EN={};$$('[data-t]').forEach(el=>{EN[el.dataset.t]??=el.innerHTML});
@@ -498,10 +500,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function render(){
   const root=document.documentElement;root.lang=L;root.dir=L==='ur'?'rtl':'ltr';
   $$('[data-t]').forEach(el=>{const k=el.dataset.t;el.innerHTML=L==='ur'&&UR[k]?UR[k]:EN[k]});
-  const nm=s=>L==='ur'?s[2].ur[0]:s[0];
-  $('#svcs').innerHTML=svcs.map((s,i)=>{const [d,ex]=L==='ur'?s[2].ur.slice(1):s[2].en,p=PRICES[s[0]];return `<article class="svc${s[1]==='plus'?' other':''}">
+  const nm=s=>L==='ur'?s[3].ur[0]:s[0];
+  $('#svcs').innerHTML=svcs.map((s,i)=>{const [d,ex]=L==='ur'?s[3].ur.slice(1):s[3].en,p=PRICES[s[0]];return `<article class="svc${s[1]==='plus'?' other':''}">
   <span class="ic">${svg(s[1])}</span><h3>${nm(s)}</h3><p>${d}</p>
   ${ex.length?`<ul>${ex.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${s[2]?`<a class="more-link" href="${s[2]}.html">${M().more}</a>`:''}
   ${p?`<p class="price">${M().from}${Number(p).toLocaleString('en-PK')}</p>`:''}
   <button type="button" data-s="${i}">${s[1]==='plus'?M().ask:M().req(nm(s))}</button></article>`}).join('');
   const keep=$('#rSvc').value,keepJ=$('#jSkill').value;
@@ -595,6 +598,7 @@ $('#joinForm').addEventListener('submit',e=>{
 });
 
 render();
+{const q=new URLSearchParams(location.search).get('service');const i=svcs.findIndex(s=>s[0]===q);if(i>=0){$('#rSvc').value=svcs[i][0];if(location.hash==='#request')setTimeout(()=>$('#rMsg').focus({preventScroll:true}),300)}}
 }
 </script>
 </body>

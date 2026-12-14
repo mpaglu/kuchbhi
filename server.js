@@ -12,7 +12,7 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'kuchbhi.db');
 const PUBLIC = path.join(__dirname, 'public');
 // Site files kept at the repository root (so GitHub Pages can serve them too).
-const ROOT_FILES = new Set(['index.html', 'og.png', 'favicon.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml']);
+const ROOT_FILES = new Set(['index.html', 'content-writing.html', 'video-editing.html', 'photography.html', 'calligraphy.html', 'car-service.html', 'terms.html', 'og.png', 'favicon.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml']);
 
 if (ADMIN_TOKEN.length < 12) {
   console.warn('Warning: ADMIN_TOKEN is not set (or shorter than 12 characters). The admin page and bookings list are disabled until you set it.');
