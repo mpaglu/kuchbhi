@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuch Bhi</title>
-<meta name="claude:search" content="Kuch Bhi is a services website where customers request content writing, video editing, photography, calligraphy, car service or anything else. Visitors pick a service and fill in a request form that sends the details by WhatsApp or email. It looks like a bright illustrated poster in rani pink, teal and marigold, with the name also written in Urdu.">
+<meta name="claude:search" content="Kuch Bhi is a services website where customers request content writing, video editing, photography, calligraphy, car service or anything else. Visitors pick a service and fill in a request form that sends the details by WhatsApp or email, or follow the business on Instagram. It looks like a bright illustrated poster in rani pink, teal and marigold, with the name also written in Urdu.">
 <meta name="description" content="Kuch Bhi — content writers, video editors, photographers, calligraphy, car service and more. Tell us what you need and we'll get back to you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kuch Bhi — ask for anything">
+<meta property="og:description" content="Content writing, video editing, photography, calligraphy, car service and more. Tell us what you need.">
+<meta property="og:url" content="https://mpaglu.github.io/kuchbhi/">
+<meta property="og:image" content="https://mpaglu.github.io/kuchbhi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kuch Bhi","url":"https://mpaglu.github.io/kuchbhi/","image":"https://mpaglu.github.io/kuchbhi/og.png","email":"kuchbhihelp@gmail.com","telephone":"+923040587278","sameAs":["https://www.instagram.com/kuchbhihelp/"],"description":"Content writing, video editing, photography, calligraphy, car service and anything else on request."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +52,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 nav .links{display:flex;gap:18px;flex-wrap:wrap}
 nav .links a{text-decoration:none;font-weight:500}
 nav .links a:hover{text-decoration:underline}
+.ig{width:20px;height:20px;flex:none;vertical-align:-4px}
+nav .iglink{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff}
+nav .iglink:hover{background:rgba(255,255,255,.18)}
 @media(max-width:700px){nav .links{display:none}}
 
 .hero{background:var(--pinkd);color:#fff;padding-top:24px}
@@ -117,6 +129,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #3a2431;padding-top:16px;font
   <div class="wrap">
     <a class="logo" href="#top"><b>Kuch Bhi</b><span lang="ur">کچھ بھی</span></a>
     <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#request">Request a service</a><a href="#faq">Questions</a></div>
+    <a class="iglink" href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener" aria-label="Kuch Bhi on Instagram" title="@kuchbhihelp on Instagram"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn gold" href="#request">Get in touch</a>
   </div>
 </nav>
@@ -130,6 +143,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #3a2431;padding-top:16px;font
       <div class="cta">
         <a class="btn gold" href="#request">Request a service</a>
         <a class="btn ghost" href="https://wa.me/923040587278" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn ghost" href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
       </div>
       <div class="chips" id="chips"></div>
     </div>
@@ -234,6 +248,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #3a2431;padding-top:16px;font
       <div class="direct">
         <a href="https://wa.me/923040587278" target="_blank" rel="noopener"><small>WhatsApp or call</small><b>+92 304 0587278</b></a>
         <a href="mailto:kuchbhihelp@gmail.com"><small>Email</small><b>kuchbhihelp@gmail.com</b></a>
+        <a href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener"><small>Instagram — see our work and DM us</small><b>@kuchbhihelp</b></a>
       </div>
     </div>
     <form id="reqForm" novalidate>
@@ -261,7 +276,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #3a2431;padding-top:16px;font
     <details open><summary>What does “Kuch Bhi” mean?</summary><p>It's Urdu for “anything”. Whatever you need done, ask us.</p></details>
     <details><summary>My service isn't listed. Can I still ask?</summary><p>Yes. Choose “Something else” in the form and describe what you need.</p></details>
     <details><summary>How much does it cost?</summary><p>It depends on the job. Add your budget to the form if you have one, and we'll talk through the price with you before any work starts.</p></details>
-    <details><summary>How do I get in touch?</summary><p>Use the form, message or call us on WhatsApp at +92 304 0587278, or email kuchbhihelp@gmail.com.</p></details>
+    <details><summary>How do I get in touch?</summary><p>Use the form, message or call us on WhatsApp at +92 304 0587278, email kuchbhihelp@gmail.com, or send a message to <a href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener">@kuchbhihelp</a> on Instagram.</p></details>
   </div>
 </section>
 
@@ -269,7 +284,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #3a2431;padding-top:16px;font
   <div class="wrap">
     <div><a class="logo" href="#top" style="padding:0"><b style="color:#fff">Kuch Bhi</b></a><p style="margin-top:8px;opacity:.8">Anything you need — just ask.</p></div>
     <div><h4>Services</h4><div id="fsvcs"></div></div>
-    <div><h4>Contact</h4><a href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a><a href="https://wa.me/923040587278" target="_blank" rel="noopener">WhatsApp +92 304 0587278</a></div>
+    <div><h4>Contact</h4><a href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a><a href="https://www.instagram.com/kuchbhihelp/" target="_blank" rel="noopener">Instagram @kuchbhihelp</a><a href="https://wa.me/923040587278" target="_blank" rel="noopener">WhatsApp +92 304 0587278</a></div>
     <div class="copy">© 2026 Kuch Bhi. All rights reserved.</div>
   </div>
 </footer>
