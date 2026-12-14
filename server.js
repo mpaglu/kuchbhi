@@ -146,9 +146,11 @@ async function handle(req, res) {
 
   // static files
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'Method not allowed' });
-  const rel = p === '/' ? 'index.html' : p === '/admin' ? 'admin.html' : decodeURIComponent(p).replace(/^\/+/, '');
-  const file = path.join(PUBLIC, rel);
-  if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
+  // index.html lives at the repository root so GitHub Pages can serve it too.
+  const ROOT_INDEX = path.join(__dirname, 'index.html');
+  const rel = p === '/admin' ? 'admin.html' : decodeURIComponent(p).replace(/^\/+/, '');
+  const file = p === '/' || p === '/index.html' ? ROOT_INDEX : path.join(PUBLIC, rel);
+  if (file !== ROOT_INDEX && !file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, 'Not found', 'text/plain');
     send(res, 200, data, MIME[path.extname(file)] || 'application/octet-stream');

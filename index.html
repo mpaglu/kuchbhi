@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuch Bhi</title>
-<meta name="claude:search" content="Kuch Bhi is a services marketplace website where people find and book freelancers such as photographers, writers, video editors, designers and tutors. Visitors search or browse categories, filter a list of provider profiles, and send a booking request through a form. It looks like a bright illustrated poster in rani pink, teal and marigold, like a Fiverr or Upwork style hiring site.">
+<meta name="claude:search" content="Kuch Bhi is a services marketplace website where people find and book freelancers such as photographers, writers, video editors, designers and tutors. Visitors search or browse categories, filter a list of provider profiles, and send a booking request through a form that opens WhatsApp. It looks like a bright illustrated poster in rani pink, teal and marigold, like a Fiverr or Upwork style hiring site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -286,7 +286,7 @@ button:disabled{opacity:.6;cursor:wait}
       <label>Email<input id="jEmail" type="email" required autocomplete="email"></label>
       <label>Your service<select id="jSvc" required></select></label>
       <label>City<input id="jCity" required></label>
-      <button class="gold" type="submit">Apply to join</button>
+      <button class="gold" type="submit">Apply on WhatsApp</button>
     </form>
   </div>
 </section>
@@ -306,7 +306,7 @@ button:disabled{opacity:.6;cursor:wait}
     <div><a class="logo" href="#top" style="padding:0"><b style="color:#fff">Kuch Bhi</b></a><p style="margin-top:8px;opacity:.8">Anything you need, from people who do it best.</p></div>
     <div><h4>Explore</h4><a href="#services">Services</a><a href="#talent">Find talent</a><a href="#how">How it works</a></div>
     <div><h4>Providers</h4><a href="#join">Become a provider</a><a href="#faq">Questions</a></div>
-    <div><h4>Contact</h4><span style="opacity:.85">hello@kuchbhi.example</span></div>
+    <div><h4>Contact</h4><a href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a><a href="https://wa.me/923040587278" target="_blank" rel="noopener">WhatsApp +92 304 0587278</a></div>
     <div class="copy">© 2026 Kuch Bhi. All rights reserved.</div>
   </div>
 </footer>
@@ -324,7 +324,8 @@ button:disabled{opacity:.6;cursor:wait}
     <label>What do you need?<textarea id="bMsg" rows="3" maxlength="2000" placeholder="A few lines about the job"></textarea></label>
     <input id="bWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <div class="err" id="bErr" role="alert"></div>
-    <div class="act"><button type="button" class="ghost" id="bCancel">Cancel</button><button type="submit" class="gold" id="bSend">Send request</button></div>
+    <div class="act"><button type="button" class="ghost" id="bCancel">Cancel</button><button type="submit" class="gold" id="bSend">Send on WhatsApp</button></div>
+    <p class="note" id="bAlt">No WhatsApp? Email us at <a id="bMail" href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a></p>
   </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -417,16 +418,29 @@ $('#city').addEventListener('change',render);
 $('#sort').addEventListener('change',render);
 
 const dlg=$('#book');
+const WA='923040587278',MAIL='kuchbhihelp@gmail.com';
+let server=false;
+fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{server=!!(j&&j.ok)}).catch(()=>{});
+const openLink=url=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+const bookingText=()=>[`Kuch Bhi booking request`,`Provider: ${cur[0]} (${catOf(cur[1])[1]}, ${cur[2]})`,`Name: ${$('#bName').value}`,`Contact: ${$('#bContact').value}`,`Date: ${$('#bDate').value}`,`Budget: Rs ${$('#bBudget').value||'not given'}`,`Details: ${$('#bMsg').value||'-'}`].join('\n');
+$('#bMail').addEventListener('click',e=>{if(!cur)return;e.preventDefault();openLink('mailto:'+MAIL+'?subject='+encodeURIComponent('Booking request: '+cur[0])+'&body='+encodeURIComponent(bookingText()))});
 const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4000)};
 let cur=null;
 $('#pros').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;cur=pros[+b.dataset.p];
   $('#bookTitle').textContent='Book '+cur[0];$('#bookSub').textContent=catOf(cur[1])[1]+' · '+cur[2]+' · from Rs '+cur[5].toLocaleString('en-PK');
   const d=new Date();d.setDate(d.getDate()+3);$('#bDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  $('#bBudget').value=cur[5];$('#bErr').textContent='';dlg.showModal()});
+  $('#bBudget').value=cur[5];$('#bErr').textContent='';$('#bSend').textContent=server?'Send request':'Send on WhatsApp';dlg.showModal()});
 $('#bCancel').addEventListener('click',()=>dlg.close());
 $('#bookForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=$('#bSend'),err=$('#bErr');
+  if($('#bWeb').value)return dlg.close();
+  if(!server){
+    openLink('https://wa.me/'+WA+'?text='+encodeURIComponent(bookingText()));
+    dlg.close();e.target.reset();
+    toast(`WhatsApp opened with your booking for ${cur[0]} — press send there. If it didn't open, message +92 304 0587278 or email ${MAIL}.`);
+    return;
+  }
   err.textContent='';btn.disabled=true;btn.textContent='Sending…';
   try{
     const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
@@ -440,7 +454,9 @@ $('#bookForm').addEventListener('submit',async e=>{
     err.textContent=x instanceof TypeError?'Could not reach the server. Check your connection and try again.':x.message;
   }finally{btn.disabled=false;btn.textContent='Send request'}
 });
-$('#joinForm').addEventListener('submit',e=>{e.preventDefault();toast(`Thanks, ${$('#jName').value.split(' ')[0]}! Applications will be saved once the site is connected to a server.`);e.target.reset()});
+$('#joinForm').addEventListener('submit',e=>{e.preventDefault();
+  openLink('https://wa.me/'+WA+'?text='+encodeURIComponent(['Kuch Bhi provider application',`Name: ${$('#jName').value}`,`Email: ${$('#jEmail').value}`,`Service: ${$('#jSvc').value}`,`City: ${$('#jCity').value}`].join('\n')));
+  toast(`Thanks, ${$('#jName').value.split(' ')[0]}! WhatsApp opened with your application — press send there. Or email ${MAIL}.`);e.target.reset()});
 
 render();
 }

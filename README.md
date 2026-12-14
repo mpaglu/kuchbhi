@@ -6,7 +6,7 @@ A services marketplace website (photographers, writers, video editors and more) 
 
 | File | What it does |
 | --- | --- |
-| `public/index.html` | The website. The **Book** form sends bookings to the server. |
+| `index.html` | The website. With the server, bookings are saved; without it (GitHub Pages), the Book form opens WhatsApp. |
 | `public/admin.html` | Admin page at `/admin` to see bookings and change their status. |
 | `server.js` | Web server and bookings API. Saves to a SQLite file. No packages to install. |
 | `data/kuchbhi.db` | The database. Created on first run. Back it up. |
@@ -36,15 +36,15 @@ $env:ADMIN_TOKEN="choose-a-long-secret-here"; npm start
 | `PORT` | `3000` | Port to listen on. Most hosts set this for you. |
 | `DB_PATH` | `data/kuchbhi.db` | Where the database file lives. |
 
-## Put it online with GitHub Pages (free, bookings not saved)
+## Put it online with GitHub Pages (free)
 
-GitHub Pages hosts the website for free at `https://mpaglu.github.io/kuchbhi/`, but it cannot run
-`server.js`, so the **Book** form cannot save bookings there. Use Render (below) when you need bookings.
+The site lives at `https://mpaglu.github.io/kuchbhi/`. GitHub Pages publishes `index.html` from the top of
+the `main` branch (Settings → Pages → Deploy from a branch → `main` / `(root)`), and every push goes live in a
+minute or two.
 
-1. On GitHub open the repository's **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Open the **Actions** tab and re-run **Publish to GitHub Pages** (or push any change).
-   After a minute or two the site is live.
+GitHub Pages cannot run `server.js`, so there the **Book** and **Become a provider** forms open WhatsApp
+(+92 304 0587278) with the details filled in, and visitors can email kuchbhihelp@gmail.com instead.
+When the site runs on Render with the server, bookings are saved in the database instead.
 
 ## Put it online (Render, one click)
 
