@@ -11,6 +11,8 @@ const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'kuchbhi.db');
 const PUBLIC = path.join(__dirname, 'public');
+// Site files kept at the repository root (so GitHub Pages can serve them too).
+const ROOT_FILES = new Set(['index.html', 'og.png', 'favicon.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml']);
 
 if (ADMIN_TOKEN.length < 12) {
   console.warn('Warning: ADMIN_TOKEN is not set (or shorter than 12 characters). The admin page and bookings list are disabled until you set it.');
@@ -42,7 +44,7 @@ const setStatus = db.prepare('UPDATE bookings SET status = ? WHERE id = ?');
 const STATUSES = ['new', 'confirmed', 'completed', 'cancelled'];
 
 // ---------- helpers ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, {
@@ -149,8 +151,8 @@ async function handle(req, res) {
   // index.html lives at the repository root so GitHub Pages can serve it too.
   const ROOT_INDEX = path.join(__dirname, 'index.html');
   const rel = p === '/admin' ? 'admin.html' : decodeURIComponent(p).replace(/^\/+/, '');
-  const file = p === '/' || p === '/index.html' ? ROOT_INDEX : path.join(PUBLIC, rel);
-  if (file !== ROOT_INDEX && !file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
+  const file = p === '/' ? ROOT_INDEX : ROOT_FILES.has(rel) ? path.join(__dirname, rel) : path.join(PUBLIC, rel);
+  if (!ROOT_FILES.has(rel) && file !== ROOT_INDEX && !file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, 'Not found', 'text/plain');
     send(res, 200, data, MIME[path.extname(file)] || 'application/octet-stream');
