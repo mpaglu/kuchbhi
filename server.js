@@ -1,4 +1,4 @@
-// Kuch Bhi — web server and bookings API.
+// Kuch Bhi — web server and service-request API.
 // No dependencies: uses Node's built-in http and sqlite modules (Node 22.13+).
 'use strict';
 const http = require('node:http');
@@ -89,11 +89,11 @@ function validateBooking(b) {
     budget: b.budget === '' || b.budget == null ? null : Number(b.budget),
   };
   const errors = [];
-  if (!out.provider) errors.push('provider is required');
   if (!out.service) errors.push('service is required');
   if (out.name.length < 2) errors.push('name is required');
   if (out.contact.length < 5) errors.push('a phone number or email is required');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(out.date) || isNaN(Date.parse(out.date))) errors.push('date must be YYYY-MM-DD');
+  if (!out.date) { /* date is optional */ }
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(out.date) || isNaN(Date.parse(out.date))) errors.push('date must be YYYY-MM-DD');
   else {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const [y, m, d] = out.date.split('-').map(Number);
@@ -124,7 +124,7 @@ async function handle(req, res) {
     if (errors.length) return send(res, 400, { error: 'Please check: ' + errors.join(', ') + '.' });
     const ref = newRef();
     insertBooking.run(ref, out.provider, out.service, out.name, out.contact, out.date, out.budget, out.message);
-    console.log(`New booking ${ref} for ${out.provider} on ${out.date}`);
+    console.log(`New request ${ref}: ${out.service}`);
     return send(res, 201, { ref });
   }
 

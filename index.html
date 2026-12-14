@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuch Bhi</title>
-<meta name="claude:search" content="Kuch Bhi is a services marketplace website where people find and book freelancers such as photographers, writers, video editors, designers and tutors. Visitors search or browse categories, filter a list of provider profiles, and send a booking request through a form that opens WhatsApp. It looks like a bright illustrated poster in rani pink, teal and marigold, like a Fiverr or Upwork style hiring site.">
+<meta name="claude:search" content="Kuch Bhi is a services website where customers request content writing, video editing, photography, calligraphy, car service or anything else. Visitors pick a service and fill in a request form that sends the details by WhatsApp or email. It looks like a bright illustrated poster in rani pink, teal and marigold, with the name also written in Urdu.">
+<meta name="description" content="Kuch Bhi — content writers, video editors, photographers, calligraphy, car service and more. Tell us what you need and we'll get back to you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -24,13 +25,16 @@ a{color:inherit}
 img,svg{max-width:100%}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.sub{color:var(--soft);max-width:60ch}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
 .gold{background:var(--gold);color:#1d0f17}
 .ghost{background:transparent;color:inherit;border:2px solid currentColor}
 input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.opt{font-weight:400;color:var(--soft)}
 
-/* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--pinkd);color:#fff;padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto}
@@ -41,73 +45,57 @@ nav .links a{text-decoration:none;font-weight:500}
 nav .links a:hover{text-decoration:underline}
 @media(max-width:700px){nav .links{display:none}}
 
-/* hero */
 .hero{background:var(--pinkd);color:#fff;padding-top:24px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px)}
 .hero .urdu{font:600 clamp(26px,3.5vw,38px) "Noto Nastaliq Urdu",serif;color:var(--gold);margin:4px 0 18px;line-height:1.9}
 .hero p.lead{font-size:18px;max-width:34em;opacity:.95}
-form.search{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;margin:22px 0 14px;max-width:560px}
-form.search input{border:0;background:transparent;color:#1d0f17;border-radius:999px}
-form.search input::placeholder{color:#7b6470}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:rgba(255,255,255,.14);color:#fff;font-weight:500;font-size:14px;padding:6px 14px;min-height:36px}
 .chips button:hover{background:rgba(255,255,255,.28)}
 .art{width:100%;height:auto;display:block}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:520px;margin:0 auto}}
 
-/* stats strip */
 .strip{background:var(--teal);color:#fff;padding:18px max(5vw,16px)}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-.strip b{font:800 28px "Baloo 2",sans-serif;color:var(--gold);margin-right:8px}
+.strip b{font:800 26px "Baloo 2",sans-serif;color:var(--gold);margin-right:8px}
 
-/* categories */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:24px}
-.cat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;text-align:left;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:150px;font-weight:500;transition:transform .15s,border-color .15s}
-.cat:hover{transform:translateY(-3px);border-color:var(--pink)}
-.cat[aria-pressed=true]{border-color:var(--pink);background:light-dark(#ffe6ef,#3a1427)}
-.cat .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--teal);color:var(--gold)}
-.cat .ic svg{width:28px;height:28px}
-.cat b{font:800 19px "Baloo 2",sans-serif}
-.cat small{color:var(--soft);font-size:14px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+.svc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.svc .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--teal);color:var(--gold)}
+.svc .ic svg{width:30px;height:30px}
+.svc p{color:var(--soft);margin:0}
+.svc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;background:light-dark(#fff1d6,#3b2a12);padding:2px 10px;border-radius:999px}
+.svc button{margin-top:auto;align-self:flex-start;background:var(--pinkd);color:#fff}
+.svc.other{background:var(--gold);border-color:var(--gold);color:#1d0f17}
+.svc.other p{color:#3b2a12}
+.svc.other .ic{background:#1d0f17}
+.svc.other button{background:#1d0f17}
 
-/* providers */
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
-.bar .f{display:flex;gap:10px;flex-wrap:wrap}
-.bar select{width:auto}
-.note{font-size:13px;color:var(--soft)}
-.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.pro{background:var(--card);border-radius:22px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column}
-.pro .top{height:96px;position:relative}
-.pro .av{position:absolute;left:18px;bottom:-30px;width:64px;height:64px;border-radius:50%;border:4px solid var(--card);display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif;color:#fff}
-.pro .body{padding:40px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pro .role{color:var(--pink);font-weight:600;font-size:14px}
-.pro .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.pro .tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
-.pro .tags span{font-size:13px;background:light-dark(#fff1d6,#3b2a12);padding:2px 10px;border-radius:999px}
-.pro .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);gap:10px}
-.pro .price b{font:800 22px "Baloo 2",sans-serif}
-.pro button{background:var(--pinkd);color:#fff;padding:8px 18px}
-.empty{padding:40px;text-align:center;border:2px dashed var(--line);border-radius:22px;grid-column:1/-1}
-
-/* how */
 .how{background:var(--gold);color:#1d0f17}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:24px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:24px}
 .step{display:flex;gap:14px;align-items:flex-start}
 .step i{flex:none;width:52px;height:52px;border-radius:50%;background:#1d0f17;color:var(--gold);display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif;font-style:normal}
 .step h3{margin:4px 0 6px}
 
-/* join */
-.join{background:var(--teal);color:#fff}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.join ul{padding:0;margin:16px 0 22px;list-style:none;display:grid;gap:10px}
-.join li{display:flex;gap:10px;align-items:flex-start}
-.join li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;background:var(--gold)}
-.join form{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;display:grid;gap:12px}
-label{font-weight:600;font-size:14px;display:grid;gap:4px}
-@media(max-width:820px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.req{background:var(--teal);color:#fff}
+.req .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.req .sub{color:#d6efed}
+.direct{display:grid;gap:12px;margin-top:20px}
+.direct a{display:flex;flex-direction:column;background:rgba(255,255,255,.1);border-radius:18px;padding:14px 18px;text-decoration:none}
+.direct a:hover{background:rgba(255,255,255,.18)}
+.direct small{opacity:.8}
+.direct b{font:800 22px "Baloo 2",sans-serif;color:var(--gold);overflow-wrap:anywhere}
+form#reqForm{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:light-dark(#b0103f,#ff8fb1);font-weight:600;font-size:14px}
+.err:empty{display:none}
+.note{font-size:14px;color:var(--soft);margin:0}
+@media(max-width:820px){.req .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
 
-/* faq */
 details{border-bottom:2px solid var(--line);padding:14px 0}
 summary{font:800 20px "Baloo 2",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
 details p{color:var(--soft);max-width:68ch;margin-top:6px}
@@ -119,18 +107,8 @@ footer a{display:block;text-decoration:none;opacity:.85;padding:3px 0}
 footer a:hover{opacity:1;text-decoration:underline}
 footer .copy{grid-column:1/-1;border-top:1px solid #3a2431;padding-top:16px;font-size:14px;opacity:.7}
 
-/* modal */
-dialog{border:0;border-radius:24px;padding:0;width:min(520px,calc(100% - 32px));background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(29,15,23,.6)}
-dialog form{padding:24px;display:grid;gap:12px}
-dialog .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-dialog .act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-dialog .act .ghost{color:var(--ink)}
-dialog .err{color:light-dark(#b0103f,#ff8fb1);font-weight:600;font-size:14px}
-dialog .err:empty{display:none}
-button:disabled{opacity:.6;cursor:wait}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:14px 22px;border-radius:16px;max-width:calc(100% - 32px);z-index:50;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cat{transition:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d0f17;color:#fff;padding:14px 22px;border-radius:16px;max-width:calc(100% - 32px);z-index:50;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -138,8 +116,8 @@ button:disabled{opacity:.6;cursor:wait}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top"><b>Kuch Bhi</b><span lang="ur">کچھ بھی</span></a>
-    <div class="links"><a href="#services">Services</a><a href="#talent">Find talent</a><a href="#how">How it works</a><a href="#join">Become a provider</a></div>
-    <a class="btn gold" href="#talent">Hire now</a>
+    <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#request">Request a service</a><a href="#faq">Questions</a></div>
+    <a class="btn gold" href="#request">Get in touch</a>
   </div>
 </nav>
 
@@ -148,14 +126,14 @@ button:disabled{opacity:.6;cursor:wait}
     <div>
       <h1>Need something done? Ask for anything.</h1>
       <div class="urdu" lang="ur">کچھ بھی چاہیے؟</div>
-      <p class="lead">Photographers, writers, video editors, designers, tutors and more — real people with real skills, ready to book in a few taps.</p>
-      <form class="search" id="heroSearch">
-        <input id="q" type="search" placeholder="Try “wedding photographer” or “CV writer”" aria-label="Search services">
-        <button class="gold" type="submit">Search</button>
-      </form>
+      <p class="lead">Content writing, video editing, photography, calligraphy and car service — and if what you need isn't listed, just ask. Tell us what you need and we'll take it from there.</p>
+      <div class="cta">
+        <a class="btn gold" href="#request">Request a service</a>
+        <a class="btn ghost" href="https://wa.me/923040587278" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
       <div class="chips" id="chips"></div>
     </div>
-    <svg class="art" viewBox="0 0 560 460" role="img" aria-label="Illustration of a camera, a pen and notebook, a film reel and a laptop gathered on a table">
+<svg class="art" viewBox="0 0 560 460" role="img" aria-label="Illustration of a camera, a pen and notebook, a film reel and a laptop with a video on screen">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c8f"/><stop offset="1" stop-color="#d81b60" stop-opacity="0"/></linearGradient>
         <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#0b3f3d"/></linearGradient>
@@ -226,67 +204,53 @@ button:disabled{opacity:.6;cursor:wait}
 </header>
 
 <div class="strip"><div class="wrap">
-  <span><b>12</b>service categories</span><span><b>Pay</b>only when the job is done</span><span><b>Chat</b>with your provider before you book</span>
+  <span><b>5</b>services ready to book</span><span><b>+</b>anything else on request</span><span><b>1</b>simple form, by WhatsApp or email</span>
 </div></div>
 
 <section class="band" id="services">
   <div class="wrap">
-    <h2>Pick a service — kuch bhi</h2>
-    <p style="color:var(--soft)">Tap a category to see who's available. Tap it again to show everyone.</p>
-    <div class="cats" id="cats"></div>
-  </div>
-</section>
-
-<section class="band" id="talent" style="padding-top:0">
-  <div class="wrap">
-    <div class="bar">
-      <div>
-        <h2 id="talentTitle">Find talent</h2>
-        <div class="note">Profiles shown are sample listings for demonstration.</div>
-      </div>
-      <div class="f">
-        <select id="city" aria-label="City"><option value="">All cities</option></select>
-        <select id="sort" aria-label="Sort by">
-          <option value="rating">Top rated</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-        </select>
-      </div>
-    </div>
-    <div class="pros" id="pros"></div>
+    <h2>What we offer</h2>
+    <p class="sub">Pick a service to send us a request. Need something else? That's what Kuch Bhi is for.</p>
+    <div class="svcs" id="svcs"></div>
   </div>
 </section>
 
 <section class="band how" id="how">
   <div class="wrap">
-    <h2>How Kuch Bhi works</h2>
+    <h2>How it works</h2>
     <div class="steps">
-      <div class="step"><i>1</i><div><h3>Tell us what you need</h3><p>Search for anything, or pick a category. Wedding shoot, a logo, a blog post — kuch bhi.</p></div></div>
-      <div class="step"><i>2</i><div><h3>Compare and choose</h3><p>See ratings, starting prices, cities and past work. Message a provider with your questions.</p></div></div>
-      <div class="step"><i>3</i><div><h3>Book and relax</h3><p>Send a request with your date and budget. The provider confirms and gets to work.</p></div></div>
-      <div class="step"><i>4</i><div><h3>Pay when it's done</h3><p>Your payment is released only after you approve the finished work.</p></div></div>
+      <div class="step"><i>1</i><div><h3>Tell us what you need</h3><p>Choose a service, or describe anything else, in the request form.</p></div></div>
+      <div class="step"><i>2</i><div><h3>Send it your way</h3><p>Your request goes to us on WhatsApp, or by email if you prefer.</p></div></div>
+      <div class="step"><i>3</i><div><h3>We get back to you</h3><p>We'll talk through the details and the price with you before any work starts.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="band join" id="join">
+<section class="band req" id="request">
   <div class="wrap">
     <div>
-      <h2>Got a skill? Earn with it.</h2>
-      <p>Join Kuch Bhi as a provider and get found by people who need exactly what you do.</p>
-      <ul>
-        <li>Free to create a profile and list your services</li>
-        <li>Set your own prices, hours and cities</li>
-        <li>Get paid securely when the client approves</li>
-      </ul>
+      <h2>Request a service</h2>
+      <p class="sub">Fill in the form and press send. Or contact us directly:</p>
+      <div class="direct">
+        <a href="https://wa.me/923040587278" target="_blank" rel="noopener"><small>WhatsApp or call</small><b>+92 304 0587278</b></a>
+        <a href="mailto:kuchbhihelp@gmail.com"><small>Email</small><b>kuchbhihelp@gmail.com</b></a>
+      </div>
     </div>
-    <form id="joinForm">
-      <h3>Become a provider</h3>
-      <label>Full name<input id="jName" required autocomplete="name"></label>
-      <label>Email<input id="jEmail" type="email" required autocomplete="email"></label>
-      <label>Your service<select id="jSvc" required></select></label>
-      <label>City<input id="jCity" required></label>
-      <button class="gold" type="submit">Apply on WhatsApp</button>
+    <form id="reqForm" novalidate>
+      <label>Service<select id="rSvc" required></select></label>
+      <label>What do you need?<textarea id="rMsg" rows="4" maxlength="2000" placeholder="A few lines about the job — what, where, and anything we should know"></textarea></label>
+      <div class="row">
+        <label>Your name<input id="rName" required autocomplete="name"></label>
+        <label>Phone or email<input id="rContact" required autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label><span>When <span class="opt">(optional)</span></span><input id="rDate" type="date"></label>
+        <label><span>Budget in Rs <span class="opt">(optional)</span></span><input id="rBudget" type="number" min="0" step="500" inputmode="numeric"></label>
+      </div>
+      <input id="rWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="err" id="rErr" role="alert"></div>
+      <button type="submit" class="gold" id="rSend">Send on WhatsApp</button>
+      <p class="note">No WhatsApp? <a href="mailto:kuchbhihelp@gmail.com" id="rMail">Send it by email instead</a>.</p>
     </form>
   </div>
 </section>
@@ -294,171 +258,93 @@ button:disabled{opacity:.6;cursor:wait}
 <section class="band" id="faq">
   <div class="wrap" style="max-width:860px">
     <h2>Questions</h2>
-    <details open><summary>What does “Kuch Bhi” mean?</summary><p>It's Urdu for “anything”. Whatever you need done, there's someone here who can do it.</p></details>
-    <details><summary>How are providers checked?</summary><p>Every provider goes through ID verification and a portfolio review before their profile goes live.</p></details>
-    <details><summary>What if I'm not happy with the work?</summary><p>Ask for revisions through your booking. If it still isn't right, our support team will step in before any payment is released.</p></details>
-    <details><summary>Can I hire someone for a one-off job?</summary><p>Yes. Book a single session, a single article or a full project — you choose.</p></details>
+    <details open><summary>What does “Kuch Bhi” mean?</summary><p>It's Urdu for “anything”. Whatever you need done, ask us.</p></details>
+    <details><summary>My service isn't listed. Can I still ask?</summary><p>Yes. Choose “Something else” in the form and describe what you need.</p></details>
+    <details><summary>How much does it cost?</summary><p>It depends on the job. Add your budget to the form if you have one, and we'll talk through the price with you before any work starts.</p></details>
+    <details><summary>How do I get in touch?</summary><p>Use the form, message or call us on WhatsApp at +92 304 0587278, or email kuchbhihelp@gmail.com.</p></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#top" style="padding:0"><b style="color:#fff">Kuch Bhi</b></a><p style="margin-top:8px;opacity:.8">Anything you need, from people who do it best.</p></div>
-    <div><h4>Explore</h4><a href="#services">Services</a><a href="#talent">Find talent</a><a href="#how">How it works</a></div>
-    <div><h4>Providers</h4><a href="#join">Become a provider</a><a href="#faq">Questions</a></div>
+    <div><a class="logo" href="#top" style="padding:0"><b style="color:#fff">Kuch Bhi</b></a><p style="margin-top:8px;opacity:.8">Anything you need — just ask.</p></div>
+    <div><h4>Services</h4><div id="fsvcs"></div></div>
     <div><h4>Contact</h4><a href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a><a href="https://wa.me/923040587278" target="_blank" rel="noopener">WhatsApp +92 304 0587278</a></div>
     <div class="copy">© 2026 Kuch Bhi. All rights reserved.</div>
   </div>
 </footer>
-
-<dialog id="book">
-  <form id="bookForm" method="dialog">
-    <h3 id="bookTitle">Book</h3>
-    <div class="note" id="bookSub"></div>
-    <label>Your name<input id="bName" required autocomplete="name"></label>
-    <label>Phone or email<input id="bContact" required></label>
-    <div class="row">
-      <label>Date<input id="bDate" type="date" required></label>
-      <label>Budget (Rs)<input id="bBudget" type="number" min="0" step="500"></label>
-    </div>
-    <label>What do you need?<textarea id="bMsg" rows="3" maxlength="2000" placeholder="A few lines about the job"></textarea></label>
-    <input id="bWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <div class="err" id="bErr" role="alert"></div>
-    <div class="act"><button type="button" class="ghost" id="bCancel">Cancel</button><button type="submit" class="gold" id="bSend">Send on WhatsApp</button></div>
-    <p class="note" id="bAlt">No WhatsApp? Email us at <a id="bMail" href="mailto:kuchbhihelp@gmail.com">kuchbhihelp@gmail.com</a></p>
-  </form>
-</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
+const WA='923040587278',MAIL='kuchbhihelp@gmail.com';
 const I={
-cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/>',
 pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
 film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
-brush:'<path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-3 8 8-3"/>',
-code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
-mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
-book:'<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
-star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-leaf:'<path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/>',
-chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/>',
+nib:'<path d="M12 3l6 7-6 11-6-11z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 12.6V21"/>',
+car:'<path d="M3 16v-3l2.2-5A2 2 0 017 7h10a2 2 0 011.8 1l2.2 5v3z"/><path d="M3 13h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
+plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
-
-const cats=[
-['photo','Photographer','Weddings, events, products','cam'],
-['writer','Writer','Blogs, CVs, scripts','pen'],
-['video','Video editor','Reels, vlogs, ads','film'],
-['design','Graphic designer','Logos, posts, branding','brush'],
-['web','Web developer','Sites and online shops','code'],
-['voice','Voice-over artist','Urdu and English voices','mic'],
-['tutor','Tutor','O/A levels, Quran, maths','book'],
-['translate','Translator','Urdu, English, Arabic','globe'],
-['music','Musician','Qawwali, events, jingles','music'],
-['mehndi','Mehndi artist','Bridal and party henna','leaf'],
-['events','Event planner','Mehndi, baraat, walima','star'],
-['social','Social media manager','Growth and content plans','chart']];
-
-const pros=[
-['Ayesha Khan','photo','Lahore',4.9,214,15000,['Weddings','Portraits']],
-['Bilal Ahmed','photo','Karachi',4.7,98,9000,['Products','Food']],
-['Sana Mirza','writer','Islamabad',4.8,176,2500,['Blogs','SEO']],
-['Hamza Qureshi','writer','Lahore',4.6,61,1800,['CVs','Cover letters']],
-['Zain Ali','video','Karachi',4.9,302,6000,['Reels','YouTube']],
-['Maryam Siddiqui','video','Lahore',4.5,44,4500,['Wedding films']],
-['Usman Tariq','design','Faisalabad',4.8,133,3500,['Logos','Branding']],
-['Hira Javed','design','Karachi',4.7,89,3000,['Social posts']],
-['Faraz Hussain','web','Islamabad',4.9,72,40000,['Shopify','WordPress']],
-['Noor Fatima','voice','Lahore',5.0,58,2000,['Urdu','Ads']],
-['Ali Raza','tutor','Rawalpindi',4.8,121,1500,['Maths','Physics']],
-['Rabia Saleem','translate','Karachi',4.6,47,1200,['Urdu–English']],
-['Shahid Nawaz','music','Multan',4.9,36,25000,['Qawwali','Live']],
-['Iqra Shah','mehndi','Lahore',4.9,267,5000,['Bridal']],
-['Kashif Malik','events','Islamabad',4.7,52,60000,['Weddings']],
-['Zoya Butt','social','Karachi',4.8,83,12000,['Instagram','TikTok']]];
-
-const tops=['#d81b60','#0b6e69','#ffb627','#7a1240','#118a83','#e05a2a'];
+const svcs=[
+['Content writing','Words that get read — written for your audience and your goal.',['Articles and blogs','Website copy','CVs and cover letters','Social media captions','Scripts'],'pen'],
+['Video editing','Raw footage turned into something people watch to the end.',['Reels and shorts','YouTube videos','Event highlights','Ads'],'film'],
+['Photography','Photos for the moments and things that matter to you.',['Events and weddings','Portraits','Products','Food'],'cam'],
+['Calligraphy','Beautiful handwritten lettering for gifts, homes and occasions.',['Names','Wall art','Invitation cards','Gifts'],'nib'],
+['Car service','Help with looking after your car.',['Maintenance','Oil change','Washing','Repairs'],'car'],
+['Something else','Kuch bhi — anything. Tell us what you need and we will see what we can do.',[],'plus']];
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const catOf=id=>cats.find(c=>c[0]===id);
-let sel='',query='';
 
-$('#cats').innerHTML=cats.map(c=>`<button class="cat" data-c="${c[0]}" aria-pressed="false"><span class="ic">${svg(c[3])}</span><b>${c[1]}</b><small>${c[2]}</small></button>`).join('');
-$('#chips').innerHTML=['photo','writer','video','design','tutor'].map(id=>`<button type="button" data-c="${id}">${catOf(id)[1]}</button>`).join('');
-$('#jSvc').innerHTML=cats.map(c=>`<option>${c[1]}</option>`).join('');
-$('#city').innerHTML+=[...new Set(pros.map(p=>p[2]))].sort().map(c=>`<option>${c}</option>`).join('');
+$('#svcs').innerHTML=svcs.map(([n,d,ex,ic],i)=>`<article class="svc${ic==='plus'?' other':''}">
+  <span class="ic">${svg(ic)}</span><h3>${n}</h3><p>${d}</p>
+  ${ex.length?`<ul>${ex.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  <button type="button" data-s="${i}">${ic==='plus'?'Ask for anything':'Request '+n.toLowerCase()}</button></article>`).join('');
+$('#chips').innerHTML=svcs.slice(0,5).map((s,i)=>`<button type="button" data-s="${i}">${s[0]}</button>`).join('');
+$('#rSvc').innerHTML='<option value="">Choose a service</option>'+svcs.map(s=>`<option>${s[0]}</option>`).join('');
+$('#fsvcs').innerHTML=svcs.map((s,i)=>`<a href="#request" data-s="${i}">${s[0]}</a>`).join('');
 
-function render(){
-  const city=$('#city').value,sort=$('#sort').value,q=query.toLowerCase().trim();
-  let list=pros.filter(p=>(!sel||p[1]===sel)&&(!city||p[2]===city)&&(!q||[p[0],catOf(p[1])[1],catOf(p[1])[2],p[2],...p[6]].join(' ').toLowerCase().split(/\s+/).some(w=>q.split(/\s+/).some(t=>t.length>2&&w.includes(t))||w===q)));
-  list.sort((a,b)=>sort==='low'?a[5]-b[5]:sort==='high'?b[5]-a[5]:b[3]-a[3]);
-  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===sel));
-  $('#talentTitle').textContent=sel?catOf(sel)[1]+'s':(q?`Results for “${query}”`:'Find talent');
-  $('#pros').innerHTML=list.length?list.map((p,i)=>{
-    const c=catOf(p[1]),col=tops[i%tops.length],ini=p[0].split(' ').map(w=>w[0]).join('');
-    return `<article class="pro">
-      <div class="top" style="background:${col}"><div class="av" style="background:${tops[(i+2)%tops.length]}">${esc(ini)}</div></div>
-      <div class="body">
-        <h3>${esc(p[0])}</h3>
-        <div class="role">${c[1]}</div>
-        <div class="meta"><span>★ ${p[3].toFixed(1)} (${p[4]} reviews)</span><span>${esc(p[2])}</span></div>
-        <div class="tags">${p[6].map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-        <div class="foot"><span class="price">from <b>Rs ${p[5].toLocaleString('en-PK')}</b></span><button data-p="${pros.indexOf(p)}">Book</button></div>
-      </div></article>`}).join('')
-    :`<div class="empty"><h3>No one matches that yet</h3><p>Try another city or category — or <a href="#join">join as a provider</a> yourself.</p></div>`;
-}
+function pick(i){$('#rSvc').value=svcs[i][0];$('#request').scrollIntoView();setTimeout(()=>$('#rMsg').focus({preventScroll:true}),400)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.preventDefault();pick(+b.dataset.s)}});
 
-function pick(id){sel=sel===id?'':id;query='';$('#q').value='';render();}
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)pick(b.dataset.c)});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel='';pick(b.dataset.c);$('#talent').scrollIntoView()}});
-$('#heroSearch').addEventListener('submit',e=>{e.preventDefault();query=$('#q').value;sel='';const m=cats.find(c=>query&&c[1].toLowerCase().includes(query.toLowerCase().trim()));if(m){sel=m[0];query=''}render();$('#talent').scrollIntoView()});
-$('#city').addEventListener('change',render);
-$('#sort').addEventListener('change',render);
-
-const dlg=$('#book');
-const WA='923040587278',MAIL='kuchbhihelp@gmail.com';
 let server=false;
-fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{server=!!(j&&j.ok)}).catch(()=>{});
+fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){server=true;$('#rSend').textContent='Send request'}}).catch(()=>{});
 const openLink=url=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
-const bookingText=()=>[`Kuch Bhi booking request`,`Provider: ${cur[0]} (${catOf(cur[1])[1]}, ${cur[2]})`,`Name: ${$('#bName').value}`,`Contact: ${$('#bContact').value}`,`Date: ${$('#bDate').value}`,`Budget: Rs ${$('#bBudget').value||'not given'}`,`Details: ${$('#bMsg').value||'-'}`].join('\n');
-$('#bMail').addEventListener('click',e=>{if(!cur)return;e.preventDefault();openLink('mailto:'+MAIL+'?subject='+encodeURIComponent('Booking request: '+cur[0])+'&body='+encodeURIComponent(bookingText()))});
-const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4000)};
-let cur=null;
-$('#pros').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;cur=pros[+b.dataset.p];
-  $('#bookTitle').textContent='Book '+cur[0];$('#bookSub').textContent=catOf(cur[1])[1]+' · '+cur[2]+' · from Rs '+cur[5].toLocaleString('en-PK');
-  const d=new Date();d.setDate(d.getDate()+3);$('#bDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  $('#bBudget').value=cur[5];$('#bErr').textContent='';$('#bSend').textContent=server?'Send request':'Send on WhatsApp';dlg.showModal()});
-$('#bCancel').addEventListener('click',()=>dlg.close());
-$('#bookForm').addEventListener('submit',async e=>{
+const toast=t=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',6000)};
+const val=id=>$(id).value.trim();
+const text=()=>['Kuch Bhi service request',`Service: ${val('#rSvc')}`,`Details: ${val('#rMsg')||'-'}`,`Name: ${val('#rName')}`,`Contact: ${val('#rContact')}`,`When: ${val('#rDate')||'not given'}`,`Budget: ${val('#rBudget')?'Rs '+val('#rBudget'):'not given'}`].join('\n');
+function check(){
+  const miss=[];
+  if(!val('#rSvc'))miss.push('a service');
+  if(val('#rSvc')==='Something else'&&!val('#rMsg'))miss.push('what you need');
+  if(!val('#rName'))miss.push('your name');
+  if(!val('#rContact'))miss.push('a phone number or email');
+  $('#rErr').textContent=miss.length?'Please add '+miss.join(', ')+'.':'';
+  return !miss.length;
+}
+$('#rMail').addEventListener('click',e=>{
+  if(!val('#rSvc')&&!val('#rMsg'))return;
+  e.preventDefault();openLink('mailto:'+MAIL+'?subject='+encodeURIComponent('Service request: '+(val('#rSvc')||'Kuch Bhi'))+'&body='+encodeURIComponent(text()));
+});
+$('#reqForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const btn=$('#bSend'),err=$('#bErr');
-  if($('#bWeb').value)return dlg.close();
+  if($('#rWeb').value||!check())return;
   if(!server){
-    openLink('https://wa.me/'+WA+'?text='+encodeURIComponent(bookingText()));
-    dlg.close();e.target.reset();
-    toast(`WhatsApp opened with your booking for ${cur[0]} — press send there. If it didn't open, message +92 304 0587278 or email ${MAIL}.`);
-    return;
+    openLink('https://wa.me/'+WA+'?text='+encodeURIComponent(text()));
+    toast(`WhatsApp opened with your request — press send there. If it didn't open, message +92 304 0587278 or email ${MAIL}.`);
+    e.target.reset();return;
   }
-  err.textContent='';btn.disabled=true;btn.textContent='Sending…';
+  const btn=$('#rSend');btn.disabled=true;btn.textContent='Sending…';
   try{
     const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      provider:cur[0],service:catOf(cur[1])[1],name:$('#bName').value,contact:$('#bContact').value,
-      date:$('#bDate').value,budget:$('#bBudget').value,message:$('#bMsg').value,website:$('#bWeb').value})});
+      service:val('#rSvc'),message:val('#rMsg'),name:val('#rName'),contact:val('#rContact'),date:val('#rDate'),budget:val('#rBudget'),website:$('#rWeb').value})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error(j.error||'The booking could not be sent.');
-    dlg.close();e.target.reset();
-    toast(`Booking sent to ${cur[0]}. Your reference is ${j.ref} — keep it to follow up.`);
+    if(!r.ok)throw new Error(j.error||'The request could not be sent.');
+    e.target.reset();
+    toast(`Request sent. Your reference is ${j.ref}. We'll be in touch soon.`);
   }catch(x){
-    err.textContent=x instanceof TypeError?'Could not reach the server. Check your connection and try again.':x.message;
+    $('#rErr').textContent=x instanceof TypeError?'Could not reach the server. Please WhatsApp +92 304 0587278 or email '+MAIL+'.':x.message;
   }finally{btn.disabled=false;btn.textContent='Send request'}
 });
-$('#joinForm').addEventListener('submit',e=>{e.preventDefault();
-  openLink('https://wa.me/'+WA+'?text='+encodeURIComponent(['Kuch Bhi provider application',`Name: ${$('#jName').value}`,`Email: ${$('#jEmail').value}`,`Service: ${$('#jSvc').value}`,`City: ${$('#jCity').value}`].join('\n')));
-  toast(`Thanks, ${$('#jName').value.split(' ')[0]}! WhatsApp opened with your application — press send there. Or email ${MAIL}.`);e.target.reset()});
-
-render();
 }
 </script>
 </body>

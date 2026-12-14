@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Kuch Bhi bookings</title>
+<title>Kuch Bhi requests</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8ef,#160b12);--ink:light-dark(#1d0f17,#fbefe9);--soft:light-dark(#5c4652,#cdb6c0);--card:light-dark(#fff,#241520);--line:light-dark(#efdccf,#3a2431);--pink:#d81b60;--gold:#ffb627}
@@ -32,7 +32,7 @@ td.msg{max-width:280px;white-space:pre-wrap}
 </style>
 </head>
 <body>
-<header><b>Kuch Bhi · Bookings</b><a href="/" style="color:#fff">View site</a><button id="out" hidden>Sign out</button></header>
+<header><b>Kuch Bhi · Requests</b><a href="/" style="color:#fff">View site</a><button id="out" hidden>Sign out</button></header>
 <main>
   <form id="login">
     <h2 style="margin:0">Admin sign-in</h2>
@@ -43,13 +43,13 @@ td.msg{max-width:280px;white-space:pre-wrap}
   </form>
   <section id="app" hidden>
     <div class="top">
-      <select id="filter" aria-label="Filter by status"><option value="">All bookings</option><option>new</option><option>confirmed</option><option>completed</option><option>cancelled</option></select>
-      <input id="search" type="search" placeholder="Search name, provider, reference" aria-label="Search">
+      <select id="filter" aria-label="Filter by status"><option value="">All requests</option><option>new</option><option>confirmed</option><option>completed</option><option>cancelled</option></select>
+      <input id="search" type="search" placeholder="Search name, service, reference" aria-label="Search">
       <button id="reload" type="button">Refresh</button>
       <div class="counts" id="counts"></div>
     </div>
     <div class="err" id="aerr"></div>
-    <div class="scroll"><table><thead><tr><th>Ref</th><th>Received</th><th>Provider</th><th>Client</th><th>Contact</th><th>Date</th><th>Budget</th><th>Message</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Ref</th><th>Received</th><th>Service</th><th>Client</th><th>Contact</th><th>Date</th><th>Budget</th><th>Message</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
 </main>
 <script>
@@ -76,12 +76,12 @@ function render(){
   $('#rows').innerHTML=list.length?list.map(b=>`<tr>
     <td><b>${esc(b.ref)}</b></td>
     <td>${esc(new Date(b.created_at.replace(' ','T')+'Z').toLocaleString())}</td>
-    <td>${esc(b.provider)}<br><small>${esc(b.service)}</small></td>
-    <td>${esc(b.name)}</td><td>${esc(b.contact)}</td><td>${esc(b.date)}</td>
+    <td>${esc(b.service)}${b.provider?`<br><small>${esc(b.provider)}</small>`:''}</td>
+    <td>${esc(b.name)}</td><td>${esc(b.contact)}</td><td>${esc(b.date)||'—'}</td>
     <td>${b.budget==null?'—':'Rs '+Number(b.budget).toLocaleString('en-PK')}</td>
     <td class="msg">${esc(b.message)}</td>
     <td><select data-id="${Number(b.id)}" aria-label="Status for ${esc(b.ref)}">${ST.map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></td>
-  </tr>`).join(''):`<tr><td colspan="9" class="empty">${all.length?'No bookings match.':'No bookings yet. They will appear here as soon as someone books.'}</td></tr>`;
+  </tr>`).join(''):`<tr><td colspan="9" class="empty">${all.length?'No bookings match.':'No requests yet. They will appear here as soon as someone sends one.'}</td></tr>`;
 }
 
 async function load(){

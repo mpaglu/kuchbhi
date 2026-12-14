@@ -1,13 +1,13 @@
 # Kuch Bhi
 
-A services marketplace website (photographers, writers, video editors and more) with a small backend that saves bookings.
+Kuch Bhi ("anything" in Urdu): customers request content writing, video editing, photography, calligraphy, car service, or anything else, through one form.
 
 ## What's here
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The website. With the server, bookings are saved; without it (GitHub Pages), the Book form opens WhatsApp. |
-| `public/admin.html` | Admin page at `/admin` to see bookings and change their status. |
+| `index.html` | The website. Services are listed in the `svcs` array in its script. Without the server (GitHub Pages) the request form opens WhatsApp; with it, requests are saved. |
+| `public/admin.html` | Admin page at `/admin` to see requests and change their status (server only). |
 | `server.js` | Web server and bookings API. Saves to a SQLite file. No packages to install. |
 | `data/kuchbhi.db` | The database. Created on first run. Back it up. |
 
@@ -42,7 +42,7 @@ The site lives at `https://mpaglu.github.io/kuchbhi/`. GitHub Pages publishes `i
 the `main` branch (Settings → Pages → Deploy from a branch → `main` / `(root)`), and every push goes live in a
 minute or two.
 
-GitHub Pages cannot run `server.js`, so there the **Book** and **Become a provider** forms open WhatsApp
+GitHub Pages cannot run `server.js`, so there the **Request a service** form opens WhatsApp
 (+92 304 0587278) with the details filled in, and visitors can email kuchbhihelp@gmail.com instead.
 When the site runs on Render with the server, bookings are saved in the database instead.
 
@@ -69,8 +69,8 @@ at a file on a persistent volume.
 
 ## API
 
-- `POST /api/bookings` — create a booking. JSON body: `provider`, `service`, `name`, `contact`, `date` (YYYY-MM-DD), `budget` (optional), `message` (optional). Returns `{ "ref": "KB-1A2B3C4D" }`.
+- `POST /api/bookings` — create a booking. JSON body: `service`, `name`, `contact`, and optionally `message`, `date` (YYYY-MM-DD) and `budget`. Returns `{ "ref": "KB-1A2B3C4D" }`.
 - `GET /api/bookings` — list bookings (newest first). Needs `Authorization: Bearer <ADMIN_TOKEN>`.
 - `PATCH /api/bookings/:id` — body `{ "status": "new" | "confirmed" | "completed" | "cancelled" }`. Needs the admin token.
 
-Bookings are limited to 10 per visitor per 10 minutes, and a hidden form field catches simple spam bots.
+Requests are limited to 10 per visitor per 10 minutes, and a hidden form field catches simple spam bots.
