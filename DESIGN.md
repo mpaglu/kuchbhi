@@ -33,7 +33,7 @@ white text on gold. All text meets 4.5:1 (checked with axe and Lighthouse: 0 iss
 |---|---|---|
 | Baloo 2 | Headings, logo, step numbers, contact values | 800 (600 loaded) |
 | Inter | Body, labels, buttons | 400, 500, 600 |
-| Noto Nastaliq Urdu | کچھ بھی in the logo and hero only | 600 |
+| Noto Nastaliq Urdu | کچھ بھی in the logo and hero; the whole page in Urdu mode (line-height 1.9–2.1, smaller heading sizes) | 400, 600 |
 
 Scale (px): 13 · 14 · 16 (body) · 18 (lead) · 20–22 (h3, FAQ) · 30–46 (h2, fluid) · 40–64 (h1, fluid).
 Headings line-height 1.05; body 1.55; lines under 70 characters. Fonts load without blocking
@@ -66,6 +66,11 @@ No shadows except the toast. Borders 2px `--line`.
   line under the fields plus a pink border on each missing field; focus moves to the first one.
 - **Contact cards**: on teal, darkened panel, small white label over a large gold value.
 - **FAQ**: native `<details>`, Baloo summary, divider below.
+- **Reel**: 9:16 video, `--r-l` corners, cover image as poster, loads only when played. English or Urdu file follows the page language.
+- **Promise list**: teal circle with a gold tick, one line each.
+- **Join band**: pink band with the same two-column layout as the request band; diamond gold bullets.
+- **Gallery and reviews**: cards with `--r-l` corners; reviews on `--tag`. Hidden until real content is added.
+- **Language button**: outlined pill in the nav; shows the other language's name in its own script.
 - **Toast**: night background, bottom centre, 9 seconds, `role="status"`.
 
 ## Imagery and icons

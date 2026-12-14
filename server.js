@@ -44,7 +44,7 @@ const setStatus = db.prepare('UPDATE bookings SET status = ? WHERE id = ?');
 const STATUSES = ['new', 'confirmed', 'completed', 'cancelled'];
 
 // ---------- helpers ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, {
@@ -151,8 +151,9 @@ async function handle(req, res) {
   // index.html lives at the repository root so GitHub Pages can serve it too.
   const ROOT_INDEX = path.join(__dirname, 'index.html');
   const rel = p === '/admin' ? 'admin.html' : decodeURIComponent(p).replace(/^\/+/, '');
-  const file = p === '/' ? ROOT_INDEX : ROOT_FILES.has(rel) ? path.join(__dirname, rel) : path.join(PUBLIC, rel);
-  if (!ROOT_FILES.has(rel) && file !== ROOT_INDEX && !file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
+  const MEDIA = path.join(__dirname, 'media');
+  const file = p === '/' ? ROOT_INDEX : ROOT_FILES.has(rel) ? path.join(__dirname, rel) : rel.startsWith('media/') ? path.join(__dirname, rel) : path.join(PUBLIC, rel);
+  if (!ROOT_FILES.has(rel) && file !== ROOT_INDEX && !file.startsWith(PUBLIC + path.sep) && !file.startsWith(MEDIA + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, 'Not found', 'text/plain');
     send(res, 200, data, MIME[path.extname(file)] || 'application/octet-stream');

@@ -6,10 +6,26 @@ Kuch Bhi ("anything" in Urdu): customers request content writing, video editing,
 
 | File | What it does |
 | --- | --- |
+| `media/` | The explainer reels (English and Urdu) and their covers. |
+| `apps-script/` | Optional script that copies website requests into the Google Sheet. |
 | `index.html` | The website. Services are listed in the `svcs` array in its script. Without the server (GitHub Pages) the request form opens WhatsApp; with it, requests are saved. |
 | `public/admin.html` | Admin page at `/admin` to see requests and change their status (server only). |
 | `server.js` | Web server and bookings API. Saves to a SQLite file. No packages to install. |
 | `data/kuchbhi.db` | The database. Created on first run. Back it up. |
+
+## Settings at the top of the script in `index.html`
+
+| Setting | What it does |
+| --- | --- |
+| `PRICES` | Starting price for each service, shown as "From Rs …" on its card. `null` hides it. |
+| `WORK` | Real work samples for the "Recent work" gallery. Put photos in `media/work/`. The gallery stays hidden while the list is empty. |
+| `REVIEWS` | Real customer quotes (ask them first). Hidden while empty. |
+| `SHEET_URL` | Saves a copy of every request and join form to the tracker sheet. Setup: `apps-script/README.md`. |
+| `GOATCOUNTER` | Free visitor stats from goatcounter.com. Put your site code here. |
+
+Urdu text for the page is in the `UR` object (the English is the page itself), and service
+names and descriptions in both languages are in `svcs`. Visitors switch with the اردو button;
+`?lang=ur` at the end of the address opens the page in Urdu.
 
 ## Run it on your computer
 
